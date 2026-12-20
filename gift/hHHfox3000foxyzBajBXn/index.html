@@ -20,23 +20,33 @@
     <style>
         html, body {
             margin: 0;
+            width: 100%;
             height: 100%;
+            overflow: hidden;
             background: #000;
-            color: #fff;
-            font-family: sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
-        img {
-            max-width: 90vw;
-            max-height: 85vh;
+        /* Blurred copy stretched behind, so there are no plain black bars */
+        .bg {
+            position: fixed;
+            inset: -40px;
+            width: calc(100% + 80px);
+            height: calc(100% + 80px);
+            object-fit: cover;
+            filter: blur(30px) brightness(0.5);
+        }
+        /* Main GIF: as big as the screen allows with the whole face visible */
+        .main {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
         }
     </style>
 </head>
 <body>
-    <!-- The GIF, sized to fit the screen -->
-    <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzZhbzBwaGU0NDUxMGs4dXB5NGZpdTB5NTNrdjJkYjhwYjJhZm53bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8atAZLv4g6gg3tq0Ty/giphy.gif" alt="" onerror="this.onerror=null; this.src='donkey-staring.gif';">
+    <!-- No redirect: the GIF is shown right here -->
+    <img class="bg" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzZhbzBwaGU0NDUxMGs4dXB5NGZpdTB5NTNrdjJkYjhwYjJhZm53bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8atAZLv4g6gg3tq0Ty/giphy.gif" alt="" onerror="this.onerror=null; this.src='donkey-staring.gif';">
+    <img class="main" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzZhbzBwaGU0NDUxMGs4dXB5NGZpdTB5NTNrdjJkYjhwYjJhZm53bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8atAZLv4g6gg3tq0Ty/giphy.gif" alt="" onerror="this.onerror=null; this.src='donkey-staring.gif';">
 </body>
 </html>
